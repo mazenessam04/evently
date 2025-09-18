@@ -1,0 +1,26 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get personalizeYourExperience => 'Personalize Your Experience';
+
+  @override
+  String get personalizeYourExperienceMessage =>
+      'Choose your preferred theme and language to get started with a comfortable, tailored experience that suits your style.';
+
+  @override
+  String get language => 'language';
+
+  @override
+  String get theme => 'theme';
+
+  @override
+  String get letsGO => 'Let\'s GO';
+}

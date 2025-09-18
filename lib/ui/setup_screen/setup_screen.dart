@@ -1,0 +1,71 @@
+import 'package:evently_test/core/app_images/app_images.dart';
+import 'package:evently_test/core/theme/app_colors.dart';
+import 'package:evently_test/core/widgets/language_switch.dart';
+import 'package:evently_test/core/widgets/theme_switch.dart';
+import 'package:evently_test/l10n/translations/app_localizations.dart';
+import 'package:flutter/material.dart';
+
+class SetupScreen extends StatelessWidget {
+  static const String routeName = "/setupScreen";
+
+  const SetupScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [Image.asset(AppImages.group4, height: 80)],
+              ),
+              Expanded(child: Image.asset(AppImages.beingCreative)),
+              SizedBox(height: 16),
+              Text(
+                AppLocalizations.of(context)!.personalizeYourExperience,
+                style: Theme.of(
+                  context,
+                ).textTheme.titleLarge,
+              ),
+              SizedBox(height: 16),
+              Text(
+                AppLocalizations.of(context)!.personalizeYourExperienceMessage,
+                style: Theme.of(
+                  context,
+                ).textTheme.bodyLarge,
+              ),
+              Row(
+                children: [
+                  Text(AppLocalizations.of(context)!.language,style: Theme.of(context).textTheme.titleLarge,),
+                  Spacer(),
+                  LanguageSwitch(),
+                ],
+              ),
+              SizedBox(height: 16,),
+              Row(
+                children: [
+                  Text(AppLocalizations.of(context)!.theme,style: Theme.of(context).textTheme.titleLarge,),
+                  Spacer(),
+                  ThemeSwitch(),
+                ],
+              ),
+              SizedBox(height: 16,),
+              FilledButton(onPressed: (){}, child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(AppLocalizations.of(context)!.letsGO),
+                ],
+              )
+              ),
+
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
